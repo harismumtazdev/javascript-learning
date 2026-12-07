@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <style>
+        body {
+            align-items: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            background-color: blue;
+            width: 300px;
+            height: 300px;
+            margin: auto;
+        }
+
+        input {
+            margin-bottom: 20px;
+            width: 95%;
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+        button {
+            width: 95%;
+        }
+        .main{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+    </style>
+</head>
+
+<body>
+<div class="main">
+    <div class="signin">
+        <form id="myform">
+            <label>Name:</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter your password">
+            <label>Confirm password:</label>
+            <input type="password" id="confirmpassword" placeholder="Confirm your password">
+            <button type="submit" id="event">
+                Signin
+            </button>
+        </form>
+    </div>
+    <div class="login">
+        <form id="myformm">
+            <label>Name:</label>
+            <input type="text" id="namee" placeholder="Enter your name">
+            <label>Password:</label>
+            <input type="password" id="passwordd" placeholder="Enter your password">
+            <button type="submit" id="event">
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+<script>
+    const nameinput = document.getElementById("name");
+    const emailinput = document.getElementById("email");
+    const passwordinput = document.getElementById("password");
+    const confirmpasswordinput = document.getElementById("confirmpassword");
+    const myForm = document.getElementById("myform")
+    myForm.addEventListener("submit", function (e) {
+        e.preventDefault()
+        if (passwordinput.value == confirmpasswordinput.value) {
+            console.log("Name: " + nameinput.value);
+            console.log("Email: " + emailinput.value);
+            console.log("Password: " + passwordinput.value);
+            console.log("Confirm Password: " + confirmpasswordinput.value);
+
+        } else {
+            console.log("password does not match")
+        }
+    })
+
+</script>
+<script>
+    
+    const myformm = document.getElementById("myformm")
+    myformm.addEventListener("submit", function (e) {
+        e.preventDefault()
+        const user = document.getElementById("namee").value;
+        const loginpassword = document.getElementById("passwordd").value;
+
+        console.log("Name: " + user);
+        console.log("Password: " + loginpassword);
+
+    })
+
+</script>
+
+
+</html>
